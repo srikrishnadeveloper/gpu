@@ -1,0 +1,13 @@
+=== NVIDIA 591.74 SAFE INSTALL ===
+[16:52:02] Admin check...
+[16:52:02] IsAdmin=True
+[16:52:02] Power=Online Battery=68%
+[16:52:02] Enabling System Protection on C: (best-effort)...
+[16:52:02] System Protection enabled
+[16:52:02] VSS started
+[16:52:13] Restore point 'BEFORE_NV_591.74' created
+[16:52:13] Installer OK, sizeMB=877.1
+[16:52:13] Starting silent clean install (-s -clean -noreboot). This can take 5-15 min. DO NOT interrupt.
+[17:00:39] Installer exit code = 0
+[17:00:44] GPU after install (pre-reboot): Error / CM_PROB_FAILED_POST_START
+[17:00:45] DONE. A reboot is recommended to finalize.

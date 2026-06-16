@@ -1,0 +1,23 @@
+# --- Large binaries GitHub rejects (>100MB) / not needed in repo ---
+*.exe
+*.tmp
+*.zip
+*.dmp
+
+# Driver packages / extracted trees
+tools/extracted/
+tools/gpu_driver/
+Backup/gpu_driver/
+**/DisplayDriver/
+
+# Big chat export (4.3MB ok but noisy) — keep combined txt, drop raw json dump
+Backup/full_chat_export.json
+Backup/all_gpu_sessions_raw.zip
+
+# Logs runtime noise (keep if you want; comment out to include)
+# logs/
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store

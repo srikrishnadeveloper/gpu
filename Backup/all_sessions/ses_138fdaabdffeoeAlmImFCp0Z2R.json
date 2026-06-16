@@ -1,0 +1,169 @@
+﻿opencode.exe : Exporting session: ses_138fdaabdffeoeAlmImFCp0Z2R
+At C:\Users\srik2\AppData\Roaming\npm\opencode.ps1:14 char:3
++   & "$basedir/node_modules/opencode-ai/bin/opencode.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Exporting sessi...eoeAlmImFCp0Z2R:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "info": {
+    "id": "ses_138fdaabdffeoeAlmImFCp0Z2R",
+    "slug": "calm-forest",
+    "projectID": "global",
+    "directory": "C:\\Users\\srik2",
+    "path": "Users/srik2",
+    "title": "New session - 2026-06-14T16:41:19.426Z",
+    "agent": "build",
+    "model": {
+      "id": "deepseek-v4-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "version": "1.17.6",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 8407,
+      "output": 36,
+      "reasoning": 100,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1781455279426,
+      "updated": 1781455282028
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1781455281844
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "opencode",
+          "modelID": "deepseek-v4-flash-free"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_ec7025eb40013m5Ybyj6zGzX4F",
+        "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "\"list all tools available right now including MCP tools. Just say the tool names, no explanation\"",
+          "id": "prt_ec7025ecf0010zMbA1MlLNffen",
+          "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R",
+          "messageID": "msg_ec7025eb40013m5Ybyj6zGzX4F"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_ec7025eb40013m5Ybyj6zGzX4F",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "C:\\Users\\srik2",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 8543,
+          "input": 8407,
+          "output": 36,
+          "reasoning": 100,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "deepseek-v4-flash-free",
+        "providerID": "opencode",
+        "time": {
+          "created": 1781455281935,
+          "completed": 1781455286690
+        },
+        "finish": "stop",
+        "id": "msg_ec7025f0f0016101rpH6y88ILR",
+        "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_ec7026963001fVkL1YOv9ywmBH",
+          "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R",
+          "messageID": "msg_ec7025f0f0016101rpH6y88ILR"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user wants me to list all available tools, including MCP tools. Looking at the system prompt, I can see the available tools listed - there are no MCP tools currently available. The built-in tools are:\n\n1. bash\n2. edit\n3. glob\n4. grep\n5. read\n6. skill\n7. task\n8. todowrite\n9. webfetch\n10. websearch\n11. write\n\nNo MCP tools are available.",
+          "time": {
+            "start": 1781455285584,
+            "end": 1781455286378
+          },
+          "id": "prt_ec7026d50001t4r4jdtiKv3gsF",
+          "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R",
+          "messageID": "msg_ec7025f0f0016101rpH6y88ILR"
+        },
+        {
+          "type": "text",
+          "text": "bash, edit, glob, grep, read, skill, task, todowrite, webfetch, websearch, write\n\nNo MCP tools are currently available.",
+          "time": {
+            "start": 1781455286386,
+            "end": 1781455286658
+          },
+          "id": "prt_ec70270720014gRNq3Yb6t5I8e",
+          "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R",
+          "messageID": "msg_ec7025f0f0016101rpH6y88ILR"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 8543,
+            "input": 8407,
+            "output": 36,
+            "reasoning": 100,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_ec7027191001djZEpRwBxPm4B3",
+          "sessionID": "ses_138fdaabdffeoeAlmImFCp0Z2R",
+          "messageID": "msg_ec7025f0f0016101rpH6y88ILR"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+NVIDIA Profile Inspector Configuration Guide
+============================================
+
+For maximum stability, configure these settings in NVIDIA Profile Inspector:
+
+1. Download from: https://github.com/Orbmu2k/nvidiaProfileInspector
+2. Open NVIDIA Profile Inspector as Administrator
+3. Select "Global Profile" (top dropdown)
+4. Set these:
+
+   Setting                                    | Value
+   -------------------------------------------|------------------------
+   Power Management Mode                      | Prefer Maximum Performance
+   CUDA - Force P2 State                      | Off
+   CUDA - Force Persistent Optimus            | On
+   VR - Prefer Discrete GPU                   | On
+   OpenGL - GDI Acceleration                  | Enabled
+   PCIe - Link State Power Management         | Off
+   PCIe - ASPM Negotiation                    | Disabled
+   GPU Power Monitoring                       | Disabled
+   FRL - Adaptive Sync                        | Off
+   Display - Power Saving                     | Off
+   Display - Low Latency Mode                 | Off
+
+5. Click "Apply Changes"
+6. Export the profile to: C:\ProgramData\NVIDIA Corporation\Drs\nvdrsdb0.bin

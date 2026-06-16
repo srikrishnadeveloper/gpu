@@ -1,0 +1,259 @@
+﻿opencode.exe : Exporting session: ses_138fcff6cffekuoodr5NiCF1Mx
+At C:\Users\srik2\AppData\Roaming\npm\opencode.ps1:14 char:3
++   & "$basedir/node_modules/opencode-ai/bin/opencode.exe"   $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Exporting sessi...ekuoodr5NiCF1Mx:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+{
+  "info": {
+    "id": "ses_138fcff6cffekuoodr5NiCF1Mx",
+    "slug": "glowing-moon",
+    "projectID": "global",
+    "directory": "C:\\Users\\srik2",
+    "path": "Users/srik2",
+    "title": "List running apps",
+    "agent": "build",
+    "model": {
+      "id": "deepseek-v4-flash-free",
+      "providerID": "opencode",
+      "variant": "default"
+    },
+    "version": "1.17.6",
+    "summary": {
+      "additions": 0,
+      "deletions": 0,
+      "files": 0
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 9927,
+      "output": 124,
+      "reasoning": 49,
+      "cache": {
+        "read": 9600,
+        "write": 0
+      }
+    },
+    "permission": [
+      {
+        "permission": "question",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_enter",
+        "pattern": "*",
+        "action": "deny"
+      },
+      {
+        "permission": "plan_exit",
+        "pattern": "*",
+        "action": "deny"
+      }
+    ],
+    "time": {
+      "created": 1781455323283,
+      "updated": 1781455334375
+    }
+  },
+  "messages": [
+    {
+      "info": {
+        "role": "user",
+        "time": {
+          "created": 1781455324317
+        },
+        "agent": "build",
+        "model": {
+          "providerID": "opencode",
+          "modelID": "deepseek-v4-flash-free"
+        },
+        "summary": {
+          "diffs": []
+        },
+        "id": "msg_ec703049c001kao3OioelLBalZ",
+        "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx"
+      },
+      "parts": [
+        {
+          "type": "text",
+          "text": "\"use the open-computer-use tool to list all running apps. Tell me what apps are running.\"",
+          "id": "prt_ec70304aa0017GbaAPPNm6vV4F",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec703049c001kao3OioelLBalZ"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_ec703049c001kao3OioelLBalZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "C:\\Users\\srik2",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9728,
+          "input": 9663,
+          "output": 33,
+          "reasoning": 32,
+          "cache": {
+            "write": 0,
+            "read": 0
+          }
+        },
+        "modelID": "deepseek-v4-flash-free",
+        "providerID": "opencode",
+        "time": {
+          "created": 1781455324364,
+          "completed": 1781455330972
+        },
+        "finish": "tool-calls",
+        "id": "msg_ec70304cc001FirfCANoZzm5f2",
+        "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_ec7030f95001wJkdPL70LnT37K",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec70304cc001FirfCANoZzm5f2"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user wants me to list all running apps using the open-computer-use tool. Let me call the `open-computer-use_list_apps` tool.",
+          "time": {
+            "start": 1781455328207,
+            "end": 1781455328674
+          },
+          "id": "prt_ec70313cf001qORIM8yvDBEZw9",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec70304cc001FirfCANoZzm5f2"
+        },
+        {
+          "type": "tool",
+          "tool": "open-computer-use_list_apps",
+          "callID": "call_00_rt7iQlVEvJUP3bz28lHg4133",
+          "state": {
+            "status": "completed",
+            "input": {},
+            "output": "explorer -- explorer [running, pid=6892, window=untitled]\nmsedge -- msedge [running, pid=14392, window=(11) Open (Codex) Computer Use - YouTube and 1 more page - Personal - MicrosoftÔÇï Edge]\nTextInputHost -- TextInputHost [running, pid=4784, window=Emoji and More menu]\nWindowsTerminal -- WindowsTerminal [running, pid=4696, window=Administrator: Windows PowerShell]\nWindowsTerminal -- WindowsTerminal [running, pid=5412, window=Administrator: Windows PowerShell]",
+            "metadata": {
+              "truncated": false
+            },
+            "title": "",
+            "time": {
+              "start": 1781455328714,
+              "end": 1781455330935
+            }
+          },
+          "id": "prt_ec70315ab0016NZZPZHdcK3k67",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec70304cc001FirfCANoZzm5f2"
+        },
+        {
+          "reason": "tool-calls",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9728,
+            "input": 9663,
+            "output": 33,
+            "reasoning": 32,
+            "cache": {
+              "write": 0,
+              "read": 0
+            }
+          },
+          "cost": 0,
+          "id": "prt_ec7031e86001YrjbG6XogX18T5",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec70304cc001FirfCANoZzm5f2"
+        }
+      ]
+    },
+    {
+      "info": {
+        "parentID": "msg_ec703049c001kao3OioelLBalZ",
+        "role": "assistant",
+        "mode": "build",
+        "agent": "build",
+        "path": {
+          "cwd": "C:\\Users\\srik2",
+          "root": "/"
+        },
+        "cost": 0,
+        "tokens": {
+          "total": 9972,
+          "input": 264,
+          "output": 91,
+          "reasoning": 17,
+          "cache": {
+            "write": 0,
+            "read": 9600
+          }
+        },
+        "modelID": "deepseek-v4-flash-free",
+        "providerID": "opencode",
+        "time": {
+          "created": 1781455330983,
+          "completed": 1781455333980
+        },
+        "finish": "stop",
+        "id": "msg_ec7031ea7001EDyELng21TXM3w",
+        "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx"
+      },
+      "parts": [
+        {
+          "type": "step-start",
+          "id": "prt_ec7032448001fo71ntjcdM438T",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec7031ea7001EDyELng21TXM3w"
+        },
+        {
+          "type": "reasoning",
+          "text": "The user asked me to list the running apps. Let me summarize what I found.",
+          "time": {
+            "start": 1781455333009,
+            "end": 1781455333225
+          },
+          "id": "prt_ec7032691001VUVp40UXvxXAXS",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec7031ea7001EDyELng21TXM3w"
+        },
+        {
+          "type": "text",
+          "text": "Here are the running apps:\n\n- **File Explorer** (pid 6892) - untitled window\n- **Microsoft Edge** (pid 14392) - browsing YouTube/Codex Computer Use\n- **TextInputHost** (pid 4784) - Emoji and More menu\n- **Windows Terminal** (pid 4696) - Administrator PowerShell\n- **Windows Terminal** (pid 5412) - Administrator PowerShell",
+          "time": {
+            "start": 1781455333230,
+            "end": 1781455333964
+          },
+          "id": "prt_ec703276e001RIeXfAeA650YPC",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec7031ea7001EDyELng21TXM3w"
+        },
+        {
+          "reason": "stop",
+          "type": "step-finish",
+          "tokens": {
+            "total": 9972,
+            "input": 264,
+            "output": 91,
+            "reasoning": 17,
+            "cache": {
+              "write": 0,
+              "read": 9600
+            }
+          },
+          "cost": 0,
+          "id": "prt_ec7032a52001NnsDI9dCJ7GKnw",
+          "sessionID": "ses_138fcff6cffekuoodr5NiCF1Mx",
+          "messageID": "msg_ec7031ea7001EDyELng21TXM3w"
+        }
+      ]
+    }
+  ]
+}
