@@ -2,7 +2,7 @@
 
 A structured, end-to-end record of diagnosing and repairing a **GPU fault (Windows Code 43 + BSOD `0x10E`) on a Gigabyte G5 MF** laptop. Every stage — from first symptoms to board-level repair — is written up as its own document.
 
-When the GPU started throwing Code 43 and `DRIVER_IRQL_NOT_LESS_OR_EQUAL` (0x10E) bluescreens, this repo was used to track the investigation: what was observed, how the root cause was isolated, which fixes were attempted, and what actually worked.
+When the GPU started throwing Code 43 and `VIDEO_MEMORY_MANAGEMENT_INTERNAL` (`0x10E`) bluescreens, this repo was used to track the investigation: what was observed, how the root cause was isolated, which fixes were attempted, and what actually worked.
 
 ## Reading order
 

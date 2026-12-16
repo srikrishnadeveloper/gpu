@@ -1,5 +1,7 @@
 # RTX 4050 — Live Status & The Clean Fix (Jun 16, 2026)
 
+> **Historical checkpoint:** this document captures the pre-repair software/driver diagnosis. For the final thermal-pad resolution, read `00_Summary.md` and `39_Master_Categorized_Index.md` first.
+
 > Diagnosed live from your PC via PowerShell. No guesswork.
 
 ---
@@ -69,7 +71,7 @@ I'll re-check via terminal: confirm Code 43 is gone, `nvidia-smi` works, and the
 ---
 
 ## Biggest reliability upgrade (optional, later)
-You're on a **pre-release Insider build**. If the GPU keeps acting up after a clean driver, the most permanent fix is leaving Insider for **stable Windows 11** — that removes the #1 variable. Not required today, but worth knowing.
+At this checkpoint the machine had already been verified as retail/stable Windows rather than an active Insider flight, so changing Windows channel was no longer the primary lever. The decisive next checks were driver-clean installation, dump analysis and then hardware thermal repair.
 
 ---
 *Live-diagnosed by Cascade, Jun 16 2026.*
