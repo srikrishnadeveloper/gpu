@@ -1,5 +1,7 @@
 # GPU FIX SUCCESS REPORT
 
+> **Point-in-time driver recovery report — not the final incident conclusion.** This documents a moment when driver servicing appeared to restore operation. Later canonical synthesis places ant-damaged thermal/contact failure at the center and treats driver state as a possible contributor/confounder. Read `CANONICAL_TRUTH.md` first.
+
 **Date:** June 15, 2026
 **Status:** ✅ FIXED
 

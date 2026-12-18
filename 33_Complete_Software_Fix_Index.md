@@ -1,5 +1,7 @@
 # Complete Software Fix Index — Every Possibility in One Place
 
+> **Reference index, not an action plan.** Software and registry interventions listed here must be interpreted through `CANONICAL_TRUTH.md`; several were superseded or unsafe in this incident.
+
 ## Quick Reference: Fix Priority for Code 43 + BSOD 0x10E
 
 | Priority | Fix | Target Problem |

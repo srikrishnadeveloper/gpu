@@ -1,5 +1,7 @@
 # CRITICAL: Immediate Action Plan — RTX 4050 Fix Strategy
 
+> **Historical action plan — not current advice.** This plan mixes driver recovery, registry edits and a point-in-time software diagnosis. Later synthesis centers physical thermal/contact failure. Do not copy its registry/service procedures as a fix; read `CANONICAL_TRUTH.md` first.
+
 ## Executive Summary
 Your RTX 4050 has **two problems**, not one:
 1. **Thermal** (ant-damaged pads) → FIXED by pad replacement ✓

@@ -1,5 +1,7 @@
 ﻿# GPU Fault Boundary Analysis — Summary
 
+> **Historical fault-boundary snapshot — interpretation superseded.** The D3Cold observations may remain useful evidence, but this document is not the final root-cause synthesis and must not be used to justify registry/power hacks. Read `CANONICAL_TRUTH.md` first.
+
 ## Root Cause Identified: D3Cold→D0 Wake Failure
 
 **The NVIDIA GeForce RTX 4050 Laptop GPU fails to wake from D3Cold (complete power-off) state.**

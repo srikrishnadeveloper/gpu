@@ -1,4 +1,7 @@
 # RTX 4050 GPU Failure — Full Forensic Report
+> **Historical forensic snapshot.** Sections written before the final physical-repair synthesis may present D3Cold as the root cause. Preserve the evidence, but read `CANONICAL_TRUTH.md` before interpreting conclusions or following any action.
+
+
 **Gigabyte G5 MF (RC55)** | **Windows 11 Insider 25H2 Build 26200**  
 **Created:** 2026-06-15 | **Last Updated:** 2026-06-15 17:05
 

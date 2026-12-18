@@ -1,5 +1,7 @@
 # AI Findings & Interconnections – RTX 4050 GPU Recovery Knowledge-Base
 
+> **Machine-generated synthesis aid — not canonical.** Some causal statements reflect intermediate hypotheses later superseded by the physical thermal/contact synthesis. Read `CANONICAL_TRUTH.md` first.
+
 ---
 
 ## 1. Repository Structure

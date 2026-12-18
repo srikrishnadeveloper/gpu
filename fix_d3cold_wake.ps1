@@ -17,6 +17,11 @@
     Date: June 2026
 #>
 
+Write-Host "ARCHIVAL EVIDENCE ONLY - EXECUTION DISABLED" -ForegroundColor Red
+Write-Host "This script belongs to the D3Cold registry/power intervention path that was later associated with a severe Windows boot failure." -ForegroundColor Yellow
+Write-Host "Read CANONICAL_TRUTH.md and SHARED_GROUND_TRUTH.md before interpreting this file." -ForegroundColor Yellow
+exit 1
+
 #Requires -RunAsAdministrator
 Write-Host "=== NVIDIA D3Cold Wake Failure Fix ===" -ForegroundColor Cyan
 Write-Host "Target: NVIDIA GeForce RTX 4050 (DEV_28A1) on Gigabyte G5 MF`n" -ForegroundColor Cyan

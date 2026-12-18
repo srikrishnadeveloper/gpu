@@ -1,5 +1,7 @@
 # Validated Recovery Path — RTX 4050 Code 43
 
+> **Superseded pre-repair hypothesis — do not follow as a repair procedure.** This document validated a D3Cold/keep-awake intervention before the final physical-repair synthesis. Its registry plan is archived history, not current advice. Read `CANONICAL_TRUTH.md` first.
+
 **Based on:** 4 parallel research agents validating the proposed path  
 **Date:** 2026-06-16  
 **Status:** Path validated with 5 adjustments

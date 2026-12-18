@@ -1,5 +1,7 @@
 # Software Issue Probability Assessment
 
+> **Reference analysis, not an action plan.** Registry and power-state ideas discussed here are diagnostic context, not validated repair advice for this incident. Read `CANONICAL_TRUTH.md` before applying anything.
+
 For Gigabyte G5 MF / RTX 4050 — Code 43 + BSOD 0x10E → FIXED by thermal pad replacement
 
 ## Key Insight

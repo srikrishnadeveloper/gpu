@@ -7,6 +7,11 @@
     while the GPU was removed from PnP.
 #>
 
+Write-Host "ARCHIVAL EVIDENCE ONLY - EXECUTION DISABLED" -ForegroundColor Red
+Write-Host "This script belongs to the same superseded registry intervention path and must not be used as repair advice." -ForegroundColor Yellow
+Write-Host "Read CANONICAL_TRUTH.md and SHARED_GROUND_TRUTH.md before interpreting this file." -ForegroundColor Yellow
+exit 1
+
 #Requires -RunAsAdministrator
 Write-Host "=== Post-Reboot NVIDIA GPU Registry Fix ===" -ForegroundColor Cyan
 Write-Host ""
