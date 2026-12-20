@@ -27,6 +27,8 @@ The root-level scripts `fix_d3cold_wake.ps1` and `fix_gpu_registry_postboot.ps1`
 
 Likewise, general reference documents may mention registry keys for educational completeness. That does **not** mean those edits are the validated repair for this incident.
 
+`tools/install_nv_safe.ps1` is a narrower Windows-only troubleshooting helper, not a universal repair. It now refuses non-Windows execution, validates the NVIDIA installer's Authenticode signature before any system mutation, treats undocumented NVIDIA installer exit codes as failure, and intentionally does **not** claim the GPU is repaired before reboot/post-install validation.
+
 ## Reading order for the incident report
 
 | # | File | Purpose |

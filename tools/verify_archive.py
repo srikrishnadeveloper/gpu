@@ -52,6 +52,29 @@ for name in ("fix_d3cold_wake.ps1", "fix_gpu_registry_postboot.ps1"):
         first_mutation = min(positions) if positions else 10**9
         check(guard >= 0 and exits >= 0 and exits < first_mutation, f"{name} is inert before mutation logic")
 
+installer = ROOT / "tools" / "install_nv_safe.ps1"
+check(installer.exists(), "active NVIDIA installer helper exists")
+if installer.exists():
+    text = installer.read_text(encoding="utf-8", errors="ignore")
+    log_dir_pos = text.find("$logDir =")
+    mkdir_pos = text.find("New-Item -ItemType Directory -Path $logDir")
+    init_log_pos = text.find("Set-Content -Path $log")
+    check(log_dir_pos >= 0 and mkdir_pos > log_dir_pos and init_log_pos > mkdir_pos, "installer helper creates the log directory before first log write")
+
+    signature_pos = text.find("Get-AuthenticodeSignature")
+    valid_pos = text.find("$signature.Status -ne 'Valid'")
+    signer_pos = text.find("NVIDIA Corporation")
+    restore_pos = text.find("Checkpoint-Computer")
+    start_pos = text.find("Start-Process -FilePath $exe")
+    check(signature_pos >= 0 and valid_pos > signature_pos and signer_pos > signature_pos and signature_pos < restore_pos < start_pos, "installer helper verifies a valid NVIDIA Authenticode signature before mutation/execution")
+
+    check("$installArgs =" in text and not re.search(r"(?m)^\$args\s*=", text), "installer helper avoids the automatic $args variable")
+    check("@(0, 1) -notcontains $p.ExitCode" in text and "INSTALL FAILED" in text, "installer helper fails closed on unsupported NVIDIA installer exit codes")
+    check("NO NVIDIA DISPLAY DEVICE FOUND AFTER INSTALL" in text and "exit 12" in text, "installer helper fails when post-install NVIDIA evidence is absent")
+    check("Driver version unavailable before reboot" in text and "not proof of failure or success" in text, "installer helper treats pre-reboot driver evidence as transitional")
+    check("DONE. A reboot is recommended" not in text and "before treating the GPU as repaired" in text, "installer helper no longer claims completion equals repair")
+    check("SystemRestorePointCreationFrequency" in text and "Remove-ItemProperty" in text and "$oldFrequencyValue" in text, "installer helper restores the restore-point frequency mutation")
+
 savepoint = ROOT / "42_Savepoint_PreTest.md"
 if savepoint.exists():
     raw = savepoint.read_bytes()
