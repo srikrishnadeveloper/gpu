@@ -7,10 +7,13 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 failures = []
+passed = 0
 
 
 def check(condition, message):
+    global passed
     if condition:
+        passed += 1
         print(f"PASS {message}")
     else:
         print(f"FAIL {message}")
@@ -75,6 +78,18 @@ if installer.exists():
     check("DONE. A reboot is recommended" not in text and "before treating the GPU as repaired" in text, "installer helper no longer claims completion equals repair")
     check("SystemRestorePointCreationFrequency" in text and "Remove-ItemProperty" in text and "$oldFrequencyValue" in text, "installer helper restores the restore-point frequency mutation")
 
+ai_findings = ROOT / "AI_Findings_Summary.md"
+check(ai_findings.exists(), "AI findings synthesis exists")
+if ai_findings.exists():
+    text = ai_findings.read_text(encoding="utf-8", errors="ignore")
+    check(
+        "not automated fixes and must not be run" in text
+        and "Do not run `fix_d3cold_wake.ps1`" in text
+        and "archived registry scripts are banned" in text
+        and "must not auto-run registry" in text,
+        "AI findings does not route readers into banned registry scripts",
+    )
+
 savepoint = ROOT / "42_Savepoint_PreTest.md"
 if savepoint.exists():
     raw = savepoint.read_bytes()
@@ -100,4 +115,4 @@ check(len(root_docs) >= 51, f"root archive inventory remains broad ({len(root_do
 if failures:
     print(f"\n{len(failures)} archive integrity check(s) failed")
     sys.exit(1)
-print("\narchive integrity checks passed")
+print(f"\n{passed} archive integrity checks passed")

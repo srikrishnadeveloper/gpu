@@ -16,14 +16,14 @@
   - 34-38 provide probability models for each fault class.
   - 39 is a master index tying every doc together.
   - 40-42 are action plans, success tracking, and rollback save-points.
-- **PowerShell scripts (`fix_d3cold_wake.ps1`, `fix_gpu_registry_postboot.ps1`)** automate registry/power-mgmt fixes described in docs 07 & 22.
+- **PowerShell scripts (`fix_d3cold_wake.ps1`, `fix_gpu_registry_postboot.ps1`)** are archived, disabled evidence of the superseded registry/power intervention path. They are not automated fixes and must not be run.
 - **logs/** captured before/after telemetry.
 - **tools/** helper binaries referenced in guides.
 
 ## 2. Key Patterns Observed
 - **Two dominant failure symptoms** recur across docs: *Device Manager Code 43* and *BSOD 0x10E*. Everything funnels into resolving these.
 - **Thermal / power-delivery issues** strongly correlate with initialization failures (Code 43). Replacing ant-damaged thermal pads restored operation – highlighted repeatedly (00, 11, 36).
-- **D3Cold / power-state transitions** contribute to wake-failures. Both PS scripts disable ASPM, ULPS and force P0 states.
+- **D3Cold / power-state transitions** were investigated as wake-failure contributors. The PS scripts that disabled ASPM/ULPS and forced P0 states belong to the superseded intervention path and are preserved only as disabled evidence.
 - **Windows Insider builds** + *driver component isolation* interact badly (06.1.2, 25, 30). Suggested downgrade to stable channel.
 - **Probability docs (34-38)** feed directly into **40_Critical_Action_Plan.md** – action order is sorted by descending likelihood × fix ease.
 - **Master index (39)** acts as a glue – every numbered bullet links back to a guide section; docs are intentionally numbered to preserve cross-reference integrity.
@@ -31,20 +31,20 @@
 ## 3. Suggested Mental Model / Solution Path
 1. Quick triage using **07 – Level 1** checks (Device Manager → `nvidia-smi` → Event Viewer).
 2. Decide branch via error code:
-   - **Code 43 path:** follow 09 → thermal check (11) → power-state script (fix_d3cold_wake.ps1).
+   - **Code 43 path:** follow 09 → thermal check (11) → safety-first physical inspection in `HOME_HARDWARE_FIX_GUIDE.md`. Do not run `fix_d3cold_wake.ps1`.
    - **BSOD 0x10E path:** follow 10 → VRAM-stress (FurMark) → driver reinstall (13) → memory test.
 3. If unresolved, consult probability tables (34-38) and iterate through **07 – Level 2-4** repairs.
 4. Hardware escalation (12_Board_Level) only after software tree exhausted.
 
 ## 4. Gaps / Opportunities
 - Logging framework could auto-capture Event Viewer + `dxdiag` dumps and attach to **logs/**.
-- A single orchestrator script could parse `34-38` probabilities and run repairs in weighted order.
+- A single read-only orchestrator could parse `34-38` probabilities and produce a review checklist, but it must not auto-run registry, driver, firmware, or hardware mutations.
 - Consider converting markdown guides to a mkdocs-site for easier navigation.
 
 ## 5. Quick Reference Map
-| Symptom | Doc | Automated Fix |
+| Symptom | Doc | Safe next evidence step |
 |---------|-----|---------------|
-| Code 43 | 09 | `fix_d3cold_wake.ps1` + `fix_gpu_registry_postboot.ps1` |
+| Code 43 | 09 | No automated script — archived registry scripts are banned; use thermal/driver evidence review |
 | BSOD 0x10E | 10 | Driver clean install (13) |
 | Thermal Overheat | 11 & 36 | Replace pads (11) |
 | Power-delivery droop | 19 | BIOS power-limit tweak |
