@@ -1,6 +1,6 @@
 # Home Fix Guide for the RTX 4050 — Simple, Non-Technical (Ant-Corrosion 0x10E)
 
-> Your GPU crashes with a **VRAM (memory) hardware fault** caused by **ant corrosion**. This guide covers what YOU can safely do at home. The good news: the last thermal-pad swap revived it once, so cleaning + good contact has a real chance.
+> **Best-supported working explanation, not controlled proof:** the crash pattern is consistent with GPU memory/initialization failure probably driven by ant corrosion and damaged thermal contact. Read `CANONICAL_TRUTH.md` for the uncertainty boundary. This guide covers what YOU can safely do at home. The good news: the last thermal-pad swap revived it once, so careful cleaning + good contact has a real chance.
 
 ---
 
@@ -8,7 +8,7 @@
 
 | Fix | Can you do it at home? | Chance it helps your 0x10E |
 |---|---|---|
-| Clean corrosion + new thermal pads | ✅ Yes, with care | **Medium–High** (your fault is corrosion) |
+| Clean corrosion + new thermal pads | ✅ Yes, with care | **Medium–High** (corrosion/thermal damage is the leading explanation) |
 | Reseat the GPU heatsink properly | ✅ Yes | Medium |
 | VRAM/GPU chip re-soldering (reball/reflow) | ❌ No — needs a pro + hot-air station | High, but NOT a home job |
 | Motherboard replacement | ❌ No — pro/service centre | Definitive |

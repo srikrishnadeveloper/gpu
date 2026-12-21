@@ -1,20 +1,22 @@
 # Master Categorized Probability Index
 
-For Gigabyte G5 MF / RTX 4050 — Code 43 + BSOD 0x10E → FIXED by thermal pad replacement (ant-damaged pads)
+> **Canonical epistemic note:** this is a probability synthesis, not controlled single-variable proof. The physical thermal/contact explanation is the best-supported final inference, but EC resets, driver servicing, corrosion cleanup, and disassembly remain possible confounders. Read `CANONICAL_TRUTH.md` first.
+
+For Gigabyte G5 MF / RTX 4050 — Code 43 + BSOD 0x10E → strongest-supported repair correlation: thermal pad replacement after ant damage
 
 ---
 
-## CATEGORY 1: CONFIRMED ROOT CAUSES
-✓ Definitively proven — these were definitely part of the problem
+## CATEGORY 1: STRONGEST-SUPPORTED PHYSICAL CAUSES
+High-confidence inference — probably central to the failure, but not controlled single-variable proof
 
 | Cause | Evidence | Status |
 |-------|----------|--------|
-| **VRAM thermal pads eaten by ants** | User confirmed. Immediate fix after replacement. | ✅ Resolved |
-| **VRM/MOSFET thermal pads eaten by ants** | Same ant damage. VRM overheating → GPU power rail instability. | ✅ Resolved |
-| **GPU core thermal paste pump-out** | 6+ months of overheating cycles dries paste. Core hotspot increases. | ✅ Verify after repair |
-| **Combined thermal cascade failure** | VRAM + VRM + Core all overheating → any single one causes Code 43 | ✅ Resolved |
+| **VRAM thermal pads eaten by ants** | User-reported damage plus immediate functional recovery after replacement. | ✅ Strongest repair correlation |
+| **VRM/MOSFET thermal pads eaten by ants** | Same reported ant damage; VRM overheating is a consistent power-rail instability mechanism. | ✅ Strong inference |
+| **GPU core thermal paste pump-out** | Possible after months of thermal cycling, but not directly proven in this archive. | 🟡 Possible contributor |
+| **Combined thermal cascade failure** | VRAM/VRM/core thermal stress can plausibly explain initialization failure before normal runtime. | ✅ Best-supported mechanism |
 
-**The mechanism:** Ants consumed thermal pads → no heat transfer → GPU/VRAM/VRM hit thermal limits within seconds of driver initialization → vBIOS/EC asserts thermal protection → GPU fails to initialize → Windows reports Code 43. BSOD 0x10E occurs when VRAM specifically overheats during memory training.
+**Best-supported mechanism:** Ants consumed thermal pads → no heat transfer → GPU/VRAM/VRM hit thermal limits within seconds of driver initialization → vBIOS/EC asserts thermal protection → GPU fails to initialize → Windows reports Code 43. BSOD 0x10E is consistent with memory/thermal initialization failure, though the exact instant was not directly instrumented.
 
 ---
 
@@ -23,8 +25,8 @@ Strongly suggested by evidence — very probably involved
 
 | Cause | Why Likely | Risk Going Forward |
 |-------|-----------|-------------------|
-| **EC firmware thermal protection (sticky flag)** | EC detected overtime and set persistent flag. Battery removal during disassembly reset it. | 🟡 Test: EC reset procedure. If GPU stays stable, pads alone were sufficient. |
-| **BIOS thermal throttle policy** | G5 MF BIOS cut GPU power when thermal limits were hit. Pads fixed the overheating. | 🟢 Resolved by cooling. |
+| **EC firmware thermal protection (sticky flag)** | EC may have detected overtemperature and set a persistent flag. Battery removal during disassembly may have reset it. | 🟡 Test: EC reset procedure. If GPU stays stable, pads alone were sufficient. |
+| **BIOS thermal throttle policy** | G5 MF BIOS may have cut GPU power when thermal limits were hit. New pads plausibly removed that thermal pressure. | 🟢 Resolved by cooling. |
 | **Heatsink not making proper contact** | Degraded pads were thinner than spec, reducing core/VRAM contact pressure. | ✅ Resolved by new pads of correct thickness. |
 
 ---
@@ -51,7 +53,7 @@ Could theoretically cause symptoms but evidence is weak
 | Cause | Why Unlikely |
 |-------|-------------|
 | **Missing nvpciflt.sys service** | DDU reinstall would have fixed it. Still, verify it's running now. |
-| **D3cold power state corruption (software)** | Could contribute but can't be root cause — pads fixed it. Registry tweaks prevent recurrence. |
+| **D3cold power state corruption (software)** | Could contribute, but the final recovery followed physical pad replacement; archived registry tweaks are banned rather than preventive advice. |
 | **Capacitor degradation on GPU power rail** | Overheating increases ESR. May still be marginal even after cooling. |
 | **Residual ants in fan assembly** | Could reduce cooling but isn't the GPU init failure cause. |
 | **Moisture damage / electrochemical migration** | Possible but low probability given symptom pattern. |
@@ -74,11 +76,11 @@ Technically possible but almost certainly not the case
 
 ---
 
-## CATEGORY 6: RULED OUT
-Definitively proven not to be the cause
+## CATEGORY 6: RULED OUT AS THE SOLE/ROOT CAUSE
+Strongly argued against as the sole or root cause, while confounders can still exist
 
-| Cause | Proof |
-|-------|-------|
+| Cause | Evidence against sole/root cause |
+|-------|--------------------------------|
 | **Simple GPU driver corruption** | DDU + clean reinstall did not fix. Same driver works now on cool GPU. |
 | **Windows system file corruption** | SFC/DISM ran without fixing. Pads don't fix system files. |
 | **DirectX/Vulkan runtime corruption** | Code 43 happens before any runtime loads. |
@@ -94,17 +96,17 @@ Definitively proven not to be the cause
 
 ## Ultimate Conclusion
 
-**The GPU was never dead. It was thermally locked out.**
+**The GPU was probably not dead. The best-supported explanation is thermal lockout.**
 
-Ants ate the thermal pads. Without heat transfer, the GPU, VRAM, and VRM overheated within seconds of driver initialization. The vBIOS/EC detected this and either:
+Ants ate the thermal pads. The strongest inference is that, without heat transfer, the GPU, VRAM, and VRM overheated within seconds of driver initialization. The vBIOS/EC may then have either:
 1. Asserted PROCHOT to cut GPU power
 2. Failed PCIe link training (PHY malfunction when hot)
 3. Returned error codes from thermal sensors that caused the driver to abort
 
 The result was the exact symptom pattern observed: Code 43 (device failed to start because it reported a problem), BSOD 0x10E (video memory management internal — VRAM overheated during training), and NO TDR events (failure happened before GPU ever ran normally).
 
-**The fix worked because:**
-1. New thermal pads restore heat transfer → GPU stays cool during init → initialization completes successfully → GPU works.
+**The strongest explanation for the recovery is:**
+1. New thermal pads restored heat transfer → the GPU stayed cool enough during init → initialization completed successfully → the GPU worked.
 
 **Possible secondary factor:**
 Battery removal during disassembly may have reset EC sticky thermal flags. If EC firmware was holding the GPU in a power-gated state from a previous thermal event, this contributed to the 6-month persistence of the issue.

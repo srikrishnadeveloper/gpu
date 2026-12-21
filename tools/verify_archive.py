@@ -35,6 +35,8 @@ bannered = {
     "40_Critical_Action_Plan.md": "Historical action plan",
     "41_Fix_Success_Summary.md": "Point-in-time driver recovery report",
     "FULL_FORENSIC_DOCUMENT.md": "Historical forensic snapshot",
+    "39_Master_Categorized_Index.md": "Canonical epistemic note",
+    "HOME_HARDWARE_FIX_GUIDE.md": "Best-supported working explanation",
 }
 for name, phrase in bannered.items():
     path = ROOT / name
@@ -77,6 +79,27 @@ if installer.exists():
     check("Driver version unavailable before reboot" in text and "not proof of failure or success" in text, "installer helper treats pre-reboot driver evidence as transitional")
     check("DONE. A reboot is recommended" not in text and "before treating the GPU as repaired" in text, "installer helper no longer claims completion equals repair")
     check("SystemRestorePointCreationFrequency" in text and "Remove-ItemProperty" in text and "$oldFrequencyValue" in text, "installer helper restores the restore-point frequency mutation")
+
+master_index = ROOT / "39_Master_Categorized_Index.md"
+if master_index.exists():
+    text = master_index.read_text(encoding="utf-8", errors="ignore")
+    check(
+        "controlled single-variable proof" in text
+        and "Definitively proven" not in text
+        and "The GPU was never dead" not in text
+        and "strongest explanation for the recovery" in text,
+        "master probability index keeps thermal causality probabilistic",
+    )
+
+home_guide = ROOT / "HOME_HARDWARE_FIX_GUIDE.md"
+if home_guide.exists():
+    text = home_guide.read_text(encoding="utf-8", errors="ignore")
+    check(
+        "not controlled proof" in text
+        and "leading explanation" in text
+        and "caused by **ant corrosion**" not in text,
+        "home hardware guide frames corrosion as best-supported evidence",
+    )
 
 ai_findings = ROOT / "AI_Findings_Summary.md"
 check(ai_findings.exists(), "AI findings synthesis exists")
