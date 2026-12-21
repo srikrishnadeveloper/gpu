@@ -80,6 +80,15 @@ if installer.exists():
     check("DONE. A reboot is recommended" not in text and "before treating the GPU as repaired" in text, "installer helper no longer claims completion equals repair")
     check("SystemRestorePointCreationFrequency" in text and "Remove-ItemProperty" in text and "$oldFrequencyValue" in text, "installer helper restores the restore-point frequency mutation")
 
+summary = ROOT / "00_Summary.md"
+if summary.exists():
+    text = summary.read_text(encoding="utf-8", errors="ignore")
+    check(
+        "superseded contributor rather than the final root cause" in text
+        and "possible build incompatibility" not in text,
+        "final summary does not revive the superseded Insider-root-cause theory",
+    )
+
 master_index = ROOT / "39_Master_Categorized_Index.md"
 if master_index.exists():
     text = master_index.read_text(encoding="utf-8", errors="ignore")

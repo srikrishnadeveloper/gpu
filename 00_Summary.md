@@ -5,7 +5,7 @@
 - Symptoms: **Code 43** in Device Manager, **BSOD 0x10E** (VIDEO_MEMORY_MANAGEMENT_INTERNAL)
 - Survived a **fresh Windows install** — ruled out simple driver corruption
 - **No TDR events** (nvlddmkm stopped responding) — failure happened at initialization, not during runtime
-- GPU was on **Windows 11 Insider Preview Build 26300** — possible build incompatibility
+- An early checkpoint used **Windows 11 Insider Preview Build 26300**; later checkpoints verified retail/stable Windows, so Insider status is a superseded contributor rather than the final root cause
 
 ## Initial Diagnosis (Before Fix)
 | Cause | Likelihood |
